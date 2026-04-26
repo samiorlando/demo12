@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- 🔹 META TAGS PWA -->
+<meta name="theme-color" content="#121828">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RadioPE">
+<link rel="apple-touch-icon" href="https://i.ibb.co/G6Rzz1z/192x192.png">
+<link rel="manifest" href="manifest.json">
+
+<!-- 🔹 ICONOS PARA DIFERENTES DISPOSITIVOS -->
+<link rel="icon" type="image/png" sizes="192x192" href="https://i.ibb.co/G6Rzz1z/192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="https://i.ibb.co/fzrzr9Ns/512x512.png">
+
+<!-- 🔹 PRECONNECT PARA MEJORAR PERFORMANCE -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://sonic.dattassd.com" crossorigin>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radio Impacto | De Anta</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@300;500;700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo-container"><img src="https://i.ibb.co/LDM7gRFW/Captura.png" alt="Logo Radio Peru" class="header-logo"></div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li><li><a href="#noticias">Noticias</a></li><li><a href="#videos">Videos</a></li><li><a href="#locutores">Locutores</a></li><li><a href="#programacion">Programación</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio" class="visible">
+        <div class="streaming-container">
+            <div class="streaming-card"><img src="https://i.ibb.co/LDM7gRFW/Captura.png" alt="cover"><div class="overlay"><h2></h2><div class="social"></div></div></div>
+            <div class="streaming-info"><div class="badge">⚡ SONANDO AHORA</div><div class="title">RADIO IMPACTO</div><div class="artist"></div><div class="buttons"><button class="btn play" onclick="togglePlay()">▶ REPRODUCIR</button></div></div>
+        </div>
+        <audio id="radio" crossorigin="anonymous" src="https://sonic.dattassd.com/8132/stream"></audio>
+    </section>
+
+
+
+    <section id="noticias">
+        <h2 style="color:#ffffff;">Últimas <span style="color:#ff0000;background:none;-webkit-text-fill-color:#ff0000">Noticias</span></h2>
+        <p class="subtitle">Información actualizada</p>
+        <div class="grid" id="news-container"><div class="loading-news">🔄 Cargando noticias...</div></div>
+    </section>
+
+    <section id="videos">
+        <h2 style="color:#ffffff;">Videos <span style="color:#ff0000;background:none;-webkit-text-fill-color:#ff0000">Destacados</span></h2>
+        <p class="subtitle">Entrevistas, backstages y performances exclusivas</p>
+        <div class="video-list">
+            <div class="video-item" onclick="toggleVideo(this,'dQw4w9WgXcQ')"><div class="video-item-header"><div class="video-thumb-wrapper"><img src="https://img.youtube.com/vi/dQw4w9WgXcQ/mqdefault.jpg" class="video-thumb"><span class="video-duration">3:33</span><div class="play-badge">▶</div></div><div class="video-info"><div class="video-title">Rick Astley - Never Gonna Give You Up</div><div class="video-desc">El clásico viral que nunca pasa de moda</div><div class="video-meta"><span>👁 1.2B vistas</span><span>📅 2009</span></div></div></div><div class="video-player-container"><iframe src="" allow="autoplay;encrypted-media" allowfullscreen></iframe></div></div>
+            <div class="video-item" onclick="toggleVideo(this,'9bZkp7q19f0')"><div class="video-item-header"><div class="video-thumb-wrapper"><img src="https://img.youtube.com/vi/9bZkp7q19f0/mqdefault.jpg" class="video-thumb"><span class="video-duration">4:13</span><div class="play-badge">▶</div></div><div class="video-info"><div class="video-title">PSY - GANGNAM STYLE</div><div class="video-desc">El fenómeno global que rompió récords</div><div class="video-meta"><span>👁 4.8B vistas</span><span>📅 2012</span></div></div></div><div class="video-player-container"><iframe src="" allow="autoplay;encrypted-media" allowfullscreen></iframe></div></div>
+            <div class="video-item" onclick="toggleVideo(this,'kJQP7kiw5Fk')"><div class="video-item-header"><div class="video-thumb-wrapper"><img src="https://img.youtube.com/vi/kJQP7kiw5Fk/mqdefault.jpg" class="video-thumb"><span class="video-duration">4:41</span><div class="play-badge">▶</div></div><div class="video-info"><div class="video-title">Luis Fonsi - Despacito ft. Daddy Yankee</div><div class="video-desc">El reggaetón que conquistó el mundo</div><div class="video-meta"><span>👁 8.1B vistas</span><span>📅 2017</span></div></div></div><div class="video-player-container"><iframe src="" allow="autoplay;encrypted-media" allowfullscreen></iframe></div></div>
+        </div>
+    </section>
+
+    <section id="locutores">
+        <h2 style="color:#ffffff;">Nuestros <span style="color:#ff0000;background:none;-webkit-text-fill-color:#ff0000">Locutores</span></h2>
+        <p class="subtitle">Las voces que te acompañan día a día</p>
+        <div class="grid" id="hosts-grid" style="grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));"></div>
+    </section>
+
+
+
+    <section id="programacion">
+        <h2 style="color:#ffffff;">Progra<span style="color:#ff0000;background:none;-webkit-text-fill-color:#ff0000">mación</span></h2>
+        <p class="subtitle">Conoce qué se transmite en cada horario</p>
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('lv',this)">📅 DE LUNES - VIERNES</button>
+            <button class="tab-btn" onclick="switchTab('fs',this)">🎉 SABADOS -  DOMINGOS</button>
+        </div>
+        <div id="lv" class="tab-content active" style="display:block">
+            <div class="schedule-item" data-hour="6"><span class="time">6:00 AM</span><span class="show-name" style="color:var(--text-main)">noticias - <strong style="color:var(--primary)">WILBETH VILLAFUERTE</strong></span></div>
+            <div class="schedule-item" data-hour="7"><span class="time">7:00 AM</span><span class="show-name" style="color:var(--text-main)">noticias - <strong style="color:var(--primary)">ABRAHAN CASTILLO</strong></span></div>
+            <div class="schedule-item" data-hour="8"><span class="time">8:00 AM</span><span class="show-name" style="color:var(--text-main)">noticias - <strong style="color:var(--primary)">PEPE CHAVEZ</strong></span></div>
+            <div class="schedule-item" data-hour="9"><span class="time">9:00 AM</span><span class="show-name" style="color:var(--text-main)">ritmo musical - <strong style="color:var(--primary)">OCTAVIO MUJICA</strong></span></div>
+            <div class="schedule-item" data-hour="10"><span class="time">10:00 AM</span><span class="show-name" style="color:var(--text-main)">ritmo musical - <strong style="color:var(--primary)">OCTAVIO MUJICA</strong></span></div>
+            <div class="schedule-item" data-hour="11"><span class="time">11:00 AM</span><span class="show-name" style="color:var(--text-main)">ritmo musical - <strong style="color:var(--primary)">OCTAVIO MUJICA</strong></span></div>
+            <div class="schedule-item" data-hour="12"><span class="time">12:00 PM</span><span class="show-name" style="color:var(--text-main)">noticias - <strong style="color:var(--primary)">PABLO CHAVEZ</strong></span></div>
+            <div class="schedule-item" data-hour="13"><span class="time">1:00 PM</span><span class="show-name" style="color:var(--text-main)">noticias - <strong style="color:var(--primary)">JULIO HUAYLLANI</strong></span></div>
+            <div class="schedule-item" data-hour="14"><span class="time">2:00 PM</span><span class="show-name" style="color:var(--text-main)">musica - <strong style="color:var(--primary)">JULIO HUAYLLANI</strong></span></div>
+            <div class="schedule-item" data-hour="15"><span class="time">3:00 PM</span><span class="show-name" style="color:var(--text-main)">musica - <strong style="color:var(--primary)">JUAN CARLOS</strong></span></div>
+            <div class="schedule-item" data-hour="16"><span class="time">4:00 PM</span><span class="show-name" style="color:var(--text-main)">musica - <strong style="color:var(--primary)">JUAN CARLOS</strong></span></div>
+            <div class="schedule-item" data-hour="17"><span class="time">5:00 PM</span><span class="show-name" style="color:var(--text-main)">musica - <strong style="color:var(--primary)">WILBETH LLACOLLA</strong></span></div>
+            <div class="schedule-item" data-hour="18"><span class="time">6:00 PM</span><span class="show-name" style="color:var(--text-main)">musica- <strong style="color:var(--primary)">WILBETH LLACOLLA</strong></span></div>
+            <div class="schedule-item" data-hour="19"><span class="time">7:00 PM</span><span class="show-name" style="color:var(--text-main)">musica - <strong style="color:var(--primary)">WILBETH LLACOLLA</strong></span></div>
+        </div>
+        <div id="fs" class="tab-content" style="display:none">
+            <div class="schedule-item" data-hour="6"><span class="time">6:00 AM</span><span class="show-name" style="color:var(--text-main)">programas impacto - <strong style="color:var(--primary)">PROGRAMAS IMPACTO</strong></span></div>
+            <div class="schedule-item" data-hour="7"><span class="time">7:00 AM</span><span class="show-name" style="color:var(--text-main)">programas impacto - <strong style="color:var(--primary)">PROGRAMAS IMPACTO</strong></span></div>
+            <div class="schedule-item" data-hour="8"><span class="time">8:00 AM</span><span class="show-name" style="color:var(--text-main)">programas impacto - <strong style="color:var(--primary)">PROGRAMAS IMPACTO</strong></span></div>
+            <div class="schedule-item" data-hour="9"><span class="time">9:00 AM</span><span class="show-name" style="color:var(--text-main)">programas impacto - <strong style="color:var(--primary)">PROGRAMAS IMPACTO</strong></span></div>
+            <div class="schedule-item" data-hour="10"><span class="time">10:00 AM</span><span class="show-name" style="color:var(--text-main)">programas impacto - <strong style="color:var(--primary)">PROGRAMAS IMPACTO</strong></span></div>
+            <div class="schedule-item" data-hour="11"><span class="time">11:00 AM</span><span class="show-name" style="color:var(--text-main)">programas impacto - <strong style="color:var(--primary)">PROGRAMAS IMPACTO</strong></span></div>
+            <div class="schedule-item" data-hour="12"><span class="time">12:00 PM</span><span class="show-name" style="color:var(--text-main)">programas impacto - <strong style="color:var(--primary)">PROGRAMAS IMPACTO</strong></span></div>
+            <div class="schedule-item" data-hour="13"><span class="time">1:00 PM</span><span class="show-name" style="color:var(--text-main)">programas impacto - <strong style="color:var(--primary)">PROGRAMAS IMPACTO</strong></span></div>
+            <div class="schedule-item" data-hour="14"><span class="time">2:00 PM</span><span class="show-name" style="color:var(--text-main)">programas impacto - <strong style="color:var(--primary)">PROGRAMAS IMPACTO</strong></span></div>
+            <div class="schedule-item" data-hour="15"><span class="time">3:00 PM</span><span class="show-name" style="color:var(--text-main)">programas impacto - <strong style="color:var(--primary)">PROGRAMAS IMPACTO</strong></span></div>
+            <div class="schedule-item" data-hour="16"><span class="time">4:00 PM</span><span class="show-name" style="color:var(--text-main)">programas impacto - <strong style="color:var(--primary)">PROGRAMAS IMPACTO</strong></span></div>
+            <div class="schedule-item" data-hour="17"><span class="time">5:00 PM</span><span class="show-name" style="color:var(--text-main)">programas impacto - <strong style="color:var(--primary)">PROGRAMAS IMPACTO</strong></span></div>
+            <div class="schedule-item" data-hour="18"><span class="time">6:00 PM</span><span class="show-name" style="color:var(--text-main)">programas impacto - <strong style="color:var(--primary)">PROGRAMAS IMPACTO</strong></span></div>
+            <div class="schedule-item" data-hour="19"><span class="time">7:00 PM</span><span class="show-name" style="color:var(--text-main)">programas impacto - <strong style="color:var(--primary)">PROGRAMAS IMPACTO</strong></span></div>
+        </div>
+    </section>
+
+    <div id="floating-player">
+        <div class="player-wrapper" id="playerWrapper">
+            <div class="analyzer-container" id="analyzer"></div>
+            <div class="play-btn-p" onclick="togglePlay()">▶</div>
+            <div id="player">
+                <div id="song">Cargando...</div>
+                <div id="artist"></div>
+                <img alt="Cover" width="150" src="https://i.ibb.co/LDM7gRFW/Captura.png" id="cover">
+            </div>
+            <span class="volume-icon" onclick="toggleMute()">🔊</span>
+        </div>
+    </div>
+
+    <a href="https://wa.me/51932235184?text=gracias%20por%20escuchar%20radio%20impacto" target="_blank" class="whatsapp-float" aria-label="Contactar por WhatsApp">
+        <svg viewBox="0 0 32 32" fill="white">
+            <path d="M16,2A13,13,0,0,0,8,25.23L2.93,27.15a1,1,0,0,0-.38,1.68,1,1,0,0,0,.75.17L8.66,27.4A13,13,0,1,0,16,2Zm0,24a11,11,0,0,1-5.63-1.55l-.4-.23-3.67,1.12,1.15-3.56-.26-.41A11,11,0,1,1,16,26Zm6-7.38c-.33-.17-1.94-.96-2.24-1.07s-.52-.17-.74.17-.85,1.07-1,1.24c-.2.2-.4.22-.74.05a9.32,9.32,0,0,1-2.75-1.68,10.33,10.33,0,0,1-1.91-2.33c-.2-.33,0-.5.14-.69s.33-.4.5-.6.23-.33.34-.55a.6.6,0,0,0,0-.55c-.07-.15-.68-1.63-.92-2.23-.24-.59-.48-.51-.67-.52h-.56a1.09,1.09,0,0,0-.79.37A3.3,3.3,0,0,0,11.36,17.4,11.34,11.34,0,0,0,14.8,21a11.6,11.6,0,0,0,1.64,1.38,1.07,1.07,0,0,0,1.27.17c.36-.15,1.44-1.07,1.83-1.44s.52-.17.85-.08.23.08,1.46.69,1.23.69,1.46.83a.77.77,0,0,1,.33.74C23.58,22.41,22.66,23.11,21.62,23.25,20.73,23.37,19.73,23,18.78,22.28Z"/>
+        </svg>
+    </a>
+
+    <script src="script.js"></script>
+    <!-- 🔹 REGISTRO DE SERVICE WORKER -->
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js')
+        .then((reg) => {
+          console.log('[PWA] Service Worker registrado:', reg.scope);
+          
+          // 🔄 nueva versión
+          reg.addEventListener('updatefound', () => {
+            const newWorker = reg.installing;
+            newWorker.addEventListener('statechange', () => {
+              if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                if (confirm('🔄 Nueva versión disponible. ¿Recargar?')) {
+                  window.location.reload();
+                }
+              }
+            });
+          });
+        })
+        .catch((err) => console.error('[PWA] Error registrando SW:', err));
+    });
+  }
+
+  // 📲 Detectar instalación PWA
+  let deferredPrompt;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    // Mostrar botón "Instalar nuestra app"
+    console.log('[PWA] App instalable');
+  });
+
+  // ✅ Confirmar instalación
+  window.addEventListener('appinstalled', () => {
+    console.log('[PWA] App instalada exitosamente');
+    deferredPrompt = null;
+  });
+
+  // 🎵 Permitir play en móvil (requiere interacción)
+  document.addEventListener('click', () => {
+    const audio = document.getElementById('radio');
+    if (audio && audio.paused) {
+      // Solo para "desbloquear" audio en iOS/Android
+    }
+  }, { once: true });
+</script>
+</body>
+</html>
